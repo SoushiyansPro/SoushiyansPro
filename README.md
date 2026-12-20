@@ -80,7 +80,9 @@ Philosophy: Never stop at one stack; build, optimize, and scale.
 
 ### 📝 Recent Articles on Dev.to
 <!-- BLOG-POST-LIST:START -->
-*Check out my latest tech write-ups directly on [Dev.to](https://dev.to/soushiyanspro).*
+- [Legendary Support Of An App](https://dev.to/soushiyanspro/legendary-support-2926)
+- [Building Lation: My Quest for Free, Unlimited AI Coding 🚀](https://dev.to/soushiyanspro/building-lation-my-quest-for-free-unlimited-ai-coding-57ej)
+- [Building &amp; Hosting Custom LLMs](https://dev.to/soushiyanspro/building-your-own-llms-crafting-qwen-claude-alternatives-hardware-realities-and-hosting-51fk)
 <!-- BLOG-POST-LIST:END -->
 
 <div align="center">
