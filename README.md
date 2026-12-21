@@ -21,7 +21,7 @@
 ### 🚀 About Me
 
 ```yaml
-Current Project: Daition
+Current Project: Daition (AI SVG Model)
 Current Focus: Deep Learning & Advanced PyTorch Mathematics
 Articles & Logs: https://dev.to/soushiyanspro
 Philosophy: Never stop at one stack; build, optimize, and scale.
