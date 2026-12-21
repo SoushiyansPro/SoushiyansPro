@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Soushiyans Mansouri — Developer Portfolio</title>
+	
+	<!-- Typefaces: Inter, Instrument Serif, JetBrains Mono & Vazirmatn for Persian -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+	
+	<!-- Devicon Vectors -->
+	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+	<style>
+		:root {
+			--bg: #ffffff;
+			--fg: #111111;
+			--muted: #666666;
+			--border: #e6e6e6;
+			--border-subtle: #f0f0f0;
+			--surface: #fafafa;
+			--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+			--font-mono: 'JetBrains Mono', monospace;
+			--font-display: 'Instrument Serif', Georgia, serif;
+			--font-fa: 'Vazirmatn', -apple-system, sans-serif;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			background-color: var(--bg);
+			color: var(--fg);
+			font-family: var(--font-sans);
+			line-height: 1.6;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.fa-text {
+			font-family: var(--font-fa);
+			direction: rtl;
+			display: inline-block;
+		}
+
+		/* Asymmetric 2-Column Grid Layout */
+		.page-wrapper {
+			display: grid;
+			grid-template-columns: 340px 1fr;
+			min-height: 100vh;
+			max-width: 1440px;
+			margin: 0 auto;
+			border-left: 1px solid var(--border-subtle);
+			border-right: 1px solid var(--border-subtle);
+		}
+
+		/* Sticky Sidebar */
+		aside.sidebar {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			padding: 64px 40px;
+			border-right: 1px solid var(--border-subtle);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			background: var(--bg);
+		}
+
+		.profile-anchor {
+			display: inline-block;
+			width: 68px;
+			height: 68px;
+			border-radius: 50%;
+			border: 1px solid var(--border);
+			overflow: hidden;
+			margin-bottom: 24px;
+			transition: all 0.2s ease;
+			background: var(--surface);
+		}
+
+		.profile-anchor img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.profile-anchor:hover {
+			border-color: var(--fg);
+			transform: scale(1.03);
+		}
+
+		.sidebar-name {
+			font-size: 22px;
+			font-weight: 500;
+			letter-spacing: -0.02em;
+			margin-bottom: 8px;
+		}
+
+		.sidebar-role {
+			font-family: var(--font-mono);
+			font-size: 13px;
+			color: var(--muted);
+			margin-bottom: 20px;
+		}
+
+		.sidebar-bio {
+			font-size: 14px;
+			color: var(--muted);
+			line-height: 1.6;
+		}
+
+		.social-links {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			margin-top: 32px;
+		}
+
+		.social-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--fg);
+			text-decoration: none;
+			padding: 6px 0;
+			border-bottom: 1px solid transparent;
+			transition: border-color 0.2s ease;
+			width: fit-content;
+		}
+
+		.social-link:hover {
+			border-bottom-color: var(--fg);
+		}
+
+		.social-link svg {
+			width: 15px;
+			height: 15px;
+			fill: currentColor;
+			flex-shrink: 0;
+		}
+
+		/* Main Scrolling Content Area */
+		main.content {
+			padding: 64px 56px 120px 56px;
+			max-width: 900px;
+		}
+
+		/* Reveal Animation on Scroll */
+		.reveal-section {
+			opacity: 0;
+			transform: translateY(24px);
+			transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+			margin-bottom: 96px;
+		}
+
+		.reveal-section.in-view {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.section-header {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--muted);
+			margin-bottom: 28px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.section-header::after {
+			content: "";
+			flex: 1;
+			height: 1px;
+			background: var(--border-subtle);
+		}
+
+		/* Interactive Question Blocks */
+		.q-title {
+			font-size: 20px;
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			margin-bottom: 16px;
+		}
+
+		.figure-box {
+			width: 100%;
+			max-width: 440px;
+			min-height: 240px;
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: 4px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 12px;
+		}
+
+		.status-text {
+			font-family: var(--font-mono);
+			font-size: 13px;
+			color: var(--muted);
+		}
+
+		/* Vibe Coder */
+		.vibe-block {
+			padding: 40px 0;
+		}
+
+		.giant-text {
+			font-family: var(--font-display);
+			font-size: clamp(60px, 9vw, 92px);
+			letter-spacing: -0.02em;
+			line-height: 0.95;
+			margin: 12px 0;
+		}
+
+		/* Work Experience & Projects Lists */
+		.experience-list, .project-list {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+		}
+
+		.exp-card, .proj-card {
+			padding: 22px;
+			border: 1px solid var(--border-subtle);
+			border-radius: 4px;
+			background: #ffffff;
+			transition: border-color 0.2s ease, transform 0.2s ease;
+			text-decoration: none;
+			color: inherit;
+			display: block;
+		}
+
+		.exp-card:hover, .proj-card:hover {
+			border-color: var(--border);
+			transform: translateX(4px);
+		}
+
+		/* Featured Project Highlight (CEFRZR) */
+		.proj-card.featured-card {
+			border: 1.5px solid var(--fg);
+			background: #fafafa;
+			padding: 28px;
+		}
+
+		.proj-card.featured-card .proj-title {
+			font-size: 18px;
+		}
+
+		.proj-card.featured-card .proj-desc {
+			font-size: 14px;
+			color: var(--fg);
+		}
+
+		.exp-header, .proj-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			margin-bottom: 8px;
+			gap: 12px;
+		}
+
+		.exp-title, .proj-title {
+			font-size: 15px;
+			font-weight: 600;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.exp-period, .proj-tag {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--muted);
+			white-space: nowrap;
+		}
+
+		.proj-badge {
+			font-family: var(--font-mono);
+			font-size: 10px;
+			text-transform: uppercase;
+			padding: 2px 6px;
+			border-radius: 3px;
+			border: 1px solid var(--border);
+			background: var(--surface);
+		}
+
+		.proj-badge.alert {
+			border-color: #ff9800;
+			color: #e65100;
+		}
+
+		.exp-role {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--muted);
+			margin-bottom: 8px;
+		}
+
+		.exp-desc, .proj-desc {
+			font-size: 13.5px;
+			color: var(--muted);
+			line-height: 1.55;
+		}
+
+		/* Partners & Acknowledgements */
+		.partners-stack {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+			margin-top: 18px;
+		}
+
+		.partner-card {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 20px 24px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			background: #fafafa;
+			text-decoration: none;
+			color: inherit;
+			transition: all 0.2s ease;
+		}
+
+		.partner-card:hover {
+			border-color: #f59e0b;
+			box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+			transform: translateY(-2px);
+		}
+
+		.partner-info {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+
+		.partner-badge {
+			font-family: var(--font-mono);
+			font-size: 10px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			color: #b45309;
+		}
+
+		.partner-name {
+			font-size: 16px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.partner-link {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--muted);
+		}
+
+		.partner-logo-wrap {
+			width: 150px;
+			height: 52px;
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+		}
+
+		.partner-logo-wrap img {
+			max-height: 48px;
+			max-width: 100%;
+			object-fit: contain;
+		}
+
+		/* Submit Idea / Pitch Card */
+		.pitch-box {
+			border: 1px dashed var(--border);
+			border-radius: 6px;
+			padding: 28px;
+			background: var(--surface);
+			margin-top: 16px;
+		}
+
+		.pitch-input-row {
+			display: flex;
+			gap: 12px;
+			margin-top: 16px;
+		}
+
+		.pitch-input {
+			flex: 1;
+			font-family: var(--font-mono);
+			font-size: 13px;
+			padding: 10px 14px;
+			border: 1px solid var(--border);
+			border-radius: 4px;
+			background: #ffffff;
+			outline: none;
+			transition: border-color 0.2s ease;
+		}
+
+		.pitch-input:focus {
+			border-color: var(--fg);
+		}
+
+		.pitch-btn {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			font-weight: 500;
+			background: var(--fg);
+			color: var(--bg);
+			border: none;
+			padding: 10px 20px;
+			border-radius: 4px;
+			cursor: pointer;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			transition: opacity 0.2s ease;
+			white-space: nowrap;
+		}
+
+		.pitch-btn:hover {
+			opacity: 0.85;
+		}
+
+		/* Skills Grid */
+		.skills-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+			gap: 10px;
+		}
+
+		.skill-badge {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 9px 12px;
+			border: 1px solid var(--border-subtle);
+			border-radius: 4px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			background: var(--bg);
+			transition: all 0.2s ease;
+		}
+
+		.skill-badge:hover {
+			border-color: var(--fg);
+		}
+
+		.skill-badge i {
+			font-size: 16px;
+		}
+
+		/* Learning Tag list */
+		.learning-row {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.learning-tag {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 6px 14px;
+			border: 1px dashed var(--border);
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--muted);
+			border-radius: 4px;
+		}
+
+		/* Responsiveness */
+		@media (max-width: 900px) {
+			.page-wrapper {
+				grid-template-columns: 1fr;
+			}
+			aside.sidebar {
+				position: relative;
+				height: auto;
+				border-right: none;
+				border-bottom: 1px solid var(--border-subtle);
+				padding: 40px 24px;
+			}
+			main.content {
+				padding: 48px 24px 80px 24px;
+			}
+			.pitch-input-row {
+				flex-direction: column;
+			}
+		}
+	</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+	<!-- Left Sticky Sidebar -->
+	<aside class="sidebar">
+		<div>
+			<!-- Profile Avatar -->
+			<a href="https://github.com/SoushiyansPro" target="_blank" rel="noopener" class="profile-anchor" title="Soushiyans Mansouri (SoushiyansPro)">
+				<img src="https://avatars.githubusercontent.com/u/229704445?v=4" alt="Soushiyans Mansouri" />
+			</a>
+			
+			<div class="sidebar-name">Soushiyans Mansouri</div>
+			<div class="sidebar-role">Software & Systems Developer</div>
+			<p class="sidebar-bio">
+				Engineering scalable systems, embedded micro-architectures, and high-performance applications with zero unnecessary abstraction.
+			</p>
+			
+			<!-- Socials & Verified Channels -->
+			<div class="social-links">
+				<a href="https://github.com/SoushiyansPro/" target="_blank" rel="noopener" class="social-link">
+					<svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+					github.com/SoushiyansPro
+				</a>
+				<a href="https://t.me/Soushiyans_Pro" target="_blank" rel="noopener" class="social-link">
+					<svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.43 7.89l-2.01 9.48c-.15.68-.56.84-1.12.52l-3.08-2.27-1.49 1.43c-.16.16-.3.3-.61.3l.22-3.14 5.72-5.17c.25-.22-.05-.34-.39-.12l-7.07 4.45-3.05-.95c-.66-.21-.68-.66.14-.98l11.93-4.6c.55-.2 1.04.13.8.97z"/></svg>
+					t.me/Soushiyans_Pro
+				</a>
+				<a href="https://ble.ir/soushiyanspro" target="_blank" rel="noopener" class="social-link">
+					<!-- Official Bale Messenger Swirl Emblem -->
+					<svg viewBox="0 0 24 24">
+						<path d="M12 2C6.48 2 2 6.48 2 12c0 2.22.73 4.27 1.96 5.92L2.5 21.5l3.78-1.39C7.88 21.29 9.87 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1.2 14.5c-2.9 0-5.2-2.3-5.2-5.2 0-1.8 0.9-3.4 2.3-4.3.4-.3 1-.2 1.3.2.3.4.2 1-.2 1.3-1 0.6-1.6 1.7-1.6 2.8 0 1.9 1.5 3.4 3.4 3.4s3.4-1.5 3.4-3.4c0-.9-.3-1.7-.9-2.2-.4-.3-.4-.9-.1-1.3.3-.4.9-.4 1.3-.1 0.9 0.8 1.5 2 1.5 3.6 0 2.9-2.3 5.2-5.2 5.2z"/>
+					</svg>
+					ble.ir/soushiyanspro
+				</a>
+				<a href="https://dev.to/soushiyans_pro" target="_blank" rel="noopener" class="social-link">
+					<svg viewBox="0 0 24 24"><path d="M7.42 10.05v3.9h-1.3V10.05h1.3zM8.7 8.75H4.82v6.5h3.88v-1.3H6.12v-1.3h2.1v-1.3h-2.1v-1.3H8.7v-1.3zm3.76 0h-1.3v6.5h1.3v-6.5zm5.32 0h-3.88v6.5h3.88v-1.3h-2.58v-1.3h2.1v-1.3h-2.1v-1.3h2.58v-1.3z"/></svg>
+					dev.to/soushiyans_pro
+				</a>
+				<a href="https://huggingface.co/Soushiyans-Pro" target="_blank" rel="noopener" class="social-link">
+					<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 13a1 1 0 110-2 1 1 0 010 2zm4 0a1 1 0 110-2 1 1 0 010 2zm1-5.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm-6 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+					huggingface.co/Soushiyans-Pro
+				</a>
+			</div>
+		</div>
+
+		<div style="font-family: var(--font-mono); font-size: 11px; color: var(--muted);">
+			© 2026 Soushiyans M.
+		</div>
+	</aside>
+
+	<!-- Main Asymmetrical Content Column -->
+	<main class="content" id="top">
+
+		<!-- Interactive 1: Hosting Status -->
+		<section class="reveal-section">
+			<div class="section-header">Live Server Node</div>
+			<div class="q-title">Do I right now give server hosting service?</div>
+			<div id="hosting-figure" class="figure-box"></div>
+			<p id="hosting-text" class="status-text"></p>
+		</section>
+
+		<!-- Vibe Coder Check -->
+		<section class="reveal-section vibe-block">
+			<div class="section-header">Core Philosophy</div>
+			<div class="q-title">Am I a vibe coder?</div>
+			<div class="giant-text">HELL NAH!</div>
+		</section>
+
+		<!-- Email Automation Policy -->
+		<section class="reveal-section">
+			<div class="section-header">Direct Mail Pipeline</div>
+			<div class="q-title">Do I use AI to auto answer my emails?</div>
+			<p style="font-size: 15px; color: var(--fg); max-width: 600px;">
+				Just to organize them and the answers are human written.
+			</p>
+		</section>
+
+		<!-- Interactive 2: Lights Status -->
+		<section class="reveal-section">
+			<div class="section-header">Physical Telemetry</div>
+			<div class="q-title">Is my lights out right now?</div>
+			<div id="lights-figure" class="figure-box"></div>
+			<p id="lights-text" class="status-text"></p>
+		</section>
+
+		<!-- Interactive 3: Work Availability -->
+		<section class="reveal-section">
+			<div class="section-header">Queue Capacity</div>
+			<div class="q-title">Does Soushiyans have projects to do right now?</div>
+			<div id="work-figure" class="figure-box"></div>
+			<p id="work-text" class="status-text"></p>
+		</section>
+
+		<!-- Shipped / Completed Projects -->
+		<section class="reveal-section">
+			<div class="section-header">Shipped & Production Systems</div>
+			<div class="project-list">
+				
+				<!-- MushiCLI (Top of all) -->
+				<a href="https://github.com/SoushiyansPro/mushicli" target="_blank" rel="noopener" class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							MushiCLI 
+							<span class="proj-badge">CLI / AI Agent</span>
+						</span>
+						<span class="proj-tag">GitHub ↗</span>
+					</div>
+					<div class="proj-desc">
+						Free AI agent in your CLI! No limit, no account. Just install it. I promise your GPU won't go to heaven. Just less than 100MB of RAM and that is for the app. What do you expect?
+					</div>
+				</a>
+
+				<!-- CEFRZR (Featured & Enlarged) -->
+				<a href="https://github.com/SoushiyansPro/CEFR-Reviewer-AI" target="_blank" rel="noopener" class="proj-card featured-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							CEFRZR (CEFR Zabansara.ir Reviewer)
+							<span class="proj-badge" style="border-color: var(--fg);">Featured System</span>
+						</span>
+						<span class="proj-tag">GitHub ↗</span>
+					</div>
+					<div class="proj-desc">
+						A free AI CEFR Reviewer for everyone. It is for you, it is for everyone! Built for Zabansara.ir specially. You can use it with no account. I am not such an account guy.
+					</div>
+				</a>
+
+				<!-- v9.0-OMNI-TITAN-USG-CLI -->
+				<a href="https://github.com/SoushiyansPro/v9.0-OMNI-TITAN-USG-CLI" target="_blank" rel="noopener" class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							v9.0-OMNI-TITAN-USG-CLI
+							<span class="proj-badge">Fast Utility</span>
+						</span>
+						<span class="proj-tag">GitHub ↗</span>
+					</div>
+					<div class="proj-desc">
+						Free (Yes free, no paid version) fast CLI for devs and starters! If me or any of my friends (you count too visitor) needed to choose just one app for shortcuts in CLI, it will be this. Perfect, fast and small.
+					</div>
+				</a>
+
+				<!-- LazyNoto -->
+				<a href="https://github.com/SoushiyansPro/lazynoto" target="_blank" rel="noopener" class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							LazyNoto
+							<span class="proj-badge">Python Lib</span>
+						</span>
+						<span class="proj-tag">GitHub ↗</span>
+					</div>
+					<div class="proj-desc">
+						Free Python library for lazy Telegram bot devs. Can you code Telegram bots but too lazy? Well then switch to LazyNoto! I don't have much more to say about it.
+					</div>
+				</a>
+
+			</div>
+		</section>
+
+		<!-- Projects in Pipeline / Development -->
+		<section class="reveal-section">
+			<div class="section-header">In Active Development</div>
+			<div class="project-list">
+
+				<!-- Daition -->
+				<div class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							Daition
+							<span class="proj-badge">Generative SVG</span>
+						</span>
+						<span class="proj-tag">Target: ~2027</span>
+					</div>
+					<div class="proj-desc">
+						A new series of SVG generation AI models. Mostly free, others cheap, not like other tools. Planning to finish it till 2027.
+					</div>
+				</div>
+
+				<!-- Laition -->
+				<div class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							Laition
+							<span class="proj-badge">Inference API</span>
+						</span>
+						<span class="proj-tag">Active Prototype</span>
+					</div>
+					<div class="proj-desc">
+						Have you ever searched for free AI models? Well I had. I didn't get anything. So I am making something 100% free with an API so you don't have to suffer like me. The backend is well, but not the front yet.
+					</div>
+				</div>
+
+				<!-- Dinget -->
+				<div class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							Dinget
+							<span class="proj-badge">Package Manager</span>
+						</span>
+						<span class="proj-tag">In R&D</span>
+					</div>
+					<div class="proj-desc">
+						An alternative to Winget. Winget is cool, but takes hours of checking, companies emailing you cause of your app, and days without being published. Dinget will change it forever, I promise.
+					</div>
+				</div>
+
+				<!-- LaafChat -->
+				<div class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							LaafChat
+							<span class="proj-badge alert">Maintenance</span>
+						</span>
+						<span class="proj-tag">Back till 2027</span>
+					</div>
+					<div class="proj-desc">
+						All AI API keys in one place, low rate limit, for free. The site had some bugs and I am refactoring it and adding models like Claude Sonnet 5.5, GPT-6.3 Astra, and Kimi K3.1 Pro.
+					</div>
+				</div>
+
+				<!-- DQLR -->
+				<div class="proj-card">
+					<div class="proj-header">
+						<span class="proj-title">
+							DQLR
+							<span class="proj-badge">Database Engine</span>
+						</span>
+						<span class="proj-tag">Preview / Post-2026</span>
+					</div>
+					<div class="proj-desc">
+						Free SQL Server and custom SQL dialect. It takes a while, maybe around after 2026? Kind of cool and the server is perfectly solid. In preview now, and when it's finished there will be more than 90k stars on GitHub for it! If people are kind till then.
+					</div>
+				</div>
+
+			</div>
+		</section>
+
+		<!-- Skills & Technologies -->
+		<section class="reveal-section">
+			<div class="section-header">Languages, Platforms & Frameworks</div>
+			<div class="skills-grid">
+				<div class="skill-badge"><i class="devicon-html5-plain colored"></i> HTML5</div>
+				<div class="skill-badge"><i class="devicon-css3-plain colored"></i> CSS3</div>
+				<div class="skill-badge"><i class="devicon-sass-original colored"></i> Sass</div>
+				<div class="skill-badge"><i class="devicon-tailwindcss-original colored"></i> Tailwind</div>
+				<div class="skill-badge"><i class="devicon-bootstrap-plain colored"></i> Bootstrap</div>
+				<div class="skill-badge"><i class="devicon-react-original colored"></i> React</div>
+				<div class="skill-badge"><i class="devicon-nextjs-original-wordmark"></i> Next.js</div>
+				<div class="skill-badge"><i class="devicon-nuxtjs-plain colored"></i> Nuxt.js</div>
+				<div class="skill-badge"><i class="devicon-typescript-plain colored"></i> TypeScript</div>
+				<div class="skill-badge"><i class="devicon-javascript-plain colored"></i> JavaScript</div>
+				<div class="skill-badge"><i class="devicon-nodejs-plain colored"></i> Node.js</div>
+				<div class="skill-badge"><i class="devicon-python-plain colored"></i> Python (Main)</div>
+				<div class="skill-badge"><i class="devicon-pytorch-original colored"></i> PyTorch</div>
+				<div class="skill-badge"><i class="devicon-opencv-plain colored"></i> OpenCV</div>
+				<div class="skill-badge"><i class="devicon-matplotlib-plain colored"></i> Matplotlib</div>
+				<div class="skill-badge"><i class="devicon-flask-original"></i> Flask</div>
+				<div class="skill-badge"><i class="devicon-django-plain colored"></i> Django</div>
+				<div class="skill-badge"><i class="devicon-vuejs-plain colored"></i> Vue.js</div>
+				<div class="skill-badge"><i class="devicon-rust-plain"></i> Rust</div>
+				<div class="skill-badge"><i class="devicon-php-plain colored"></i> PHP</div>
+				<div class="skill-badge"><i class="devicon-laravel-original colored"></i> Laravel</div>
+				<div class="skill-badge"><i class="devicon-go-original-wordmark colored"></i> Go</div>
+				<div class="skill-badge"><i class="devicon-c-plain colored"></i> C</div>
+				<div class="skill-badge"><i class="devicon-csharp-plain colored"></i> C#</div>
+				<div class="skill-badge"><i class="devicon-cplusplus-plain colored"></i> C++</div>
+				<div class="skill-badge"><i class="devicon-java-plain colored"></i> Java / JDK</div>
+				<div class="skill-badge"><i class="devicon-redis-plain colored"></i> Redis</div>
+				<div class="skill-badge"><i class="devicon-sqlite-plain colored"></i> SQLite</div>
+				<div class="skill-badge"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</div>
+				<div class="skill-badge"><i class="devicon-mysql-plain colored"></i> MySQL</div>
+				<div class="skill-badge"><i class="devicon-bash-plain"></i> Bash</div>
+				<div class="skill-badge"><i class="devicon-linux-plain"></i> Linux</div>
+				<div class="skill-badge"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS</div>
+				<div class="skill-badge"><i class="devicon-googlecloud-plain colored"></i> Google Cloud</div>
+				<div class="skill-badge"><i class="devicon-arduino-plain colored"></i> Arduino</div>
+				<div class="skill-badge"><i class="devicon-blender-original colored"></i> Blender</div>
+				<div class="skill-badge"><i class="devicon-figma-plain colored"></i> Figma</div>
+				<div class="skill-badge"><i class="devicon-postman-plain colored"></i> Postman</div>
+				<div class="skill-badge"><i class="devicon-oracle-original colored"></i> Oracle</div>
+				<div class="skill-badge"><i class="devicon-dot-net-plain colored"></i> .NET</div>
+				<div class="skill-badge"><i class="devicon-git-plain colored"></i> Git</div>
+				<div class="skill-badge"><i class="devicon-swift-plain colored"></i> Swift</div>
+			</div>
+		</section>
+
+		<!-- Currently Researching -->
+		<section class="reveal-section">
+			<div class="section-header">Active Explorations</div>
+			<div class="learning-row">
+				<div class="learning-tag"><i class="devicon-unrealengine-original colored"></i> Unreal Engine</div>
+				<div class="learning-tag"><i class="devicon-unity-original"></i> Unity Hub</div>
+				<div class="learning-tag"><i class="devicon-docker-plain colored"></i> Docker</div>
+			</div>
+		</section>
+
+		<!-- Acknowledgements & Collaborators -->
+		<section class="reveal-section">
+			<div class="section-header">Acknowledgements</div>
+			<p style="font-size: 15px; color: var(--fg); font-weight: 500;">
+				Big thanks to my family and firends and a bit thanks to :
+			</p>
+
+			<div class="partners-stack">
+				<!-- Zabansara Partner Card -->
+				<a href="https://zabansara.ir" target="_blank" rel="noopener" class="partner-card">
+					<div class="partner-info">
+						<span class="partner-badge">★ Golden Collaborator</span>
+						<div class="partner-name">
+							Zabansara.ir
+							<span class="fa-text">(زبانسرا دات آی آر)</span>
+						</div>
+						<span class="partner-link">https://zabansara.ir ↗</span>
+					</div>
+					<div class="partner-logo-wrap">
+						<img src="https://zabansara.ir/wp-content/uploads/2024/02/zabansara-logo-1993-svg.svg" alt="Zabansara Logo" />
+					</div>
+				</a>
+
+				<!-- TehranLancer Partner Card -->
+				<a href="https://tehranlancer.com" target="_blank" rel="noopener" class="partner-card">
+					<div class="partner-info">
+						<span class="partner-badge">★ Innovation Partner</span>
+						<div class="partner-name">
+							TehranLancer
+							<span class="fa-text">(تهران لنسر، مرکز نوآوری لنسر)</span>
+						</div>
+						<span class="partner-link">https://tehranlancer.com ↗</span>
+					</div>
+					<div class="partner-logo-wrap">
+						<img src="https://tehranlancer.com/wp-content/uploads/2023/06/logo_lancer_h-2-copy.png" alt="TehranLancer Innovation Center" />
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<!-- Pitch a Project / Direct Submission -->
+		<section class="reveal-section">
+			<div class="section-header">Collaboration & Submissions</div>
+			<div class="q-title">Have a project idea or want to co-build something?</div>
+			<p style="font-size: 14px; color: var(--muted);">
+				Have a tool, CLI idea, or project you want to feature or build together? Drop the concept or repo below and it will open directly in mail to my desk.
+			</p>
+
+			<form class="pitch-box" onsubmit="handleMailSubmit(event)">
+				<div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em;">
+					Submit project pitch or suggestion
+				</div>
+				<div class="pitch-input-row">
+					<input type="text" id="pitch-input" class="pitch-input" placeholder="e.g. A fast web framework for microcontrollers or collaboration idea..." required />
+					<button type="submit" class="pitch-btn">Send to Soushiyans ↗</button>
+				</div>
+			</form>
+		</section>
+
+	</main>
+</div>
+
+<!-- Interactive Isometric Visuals Engine -->
+<script type="module">
+	import { cabinet, patch, plug, hub, keyboard, loupe } from "https://esm.sh/@lucasmarkes/hairline";
+
+	// 1. Scroll Reveal Observer
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('in-view');
+			}
+		});
+	}, { threshold: 0.15 });
+
+	document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+
+	// 2. Direct State Config (Easily edit true/false anytime directly in GitHub)
+	const telemetry = {
+		hosting: true,    // true: cabinet (online) | false: patch (offline)
+		lightsOut: false, // true: plug (lights out) | false: hub (illuminated)
+		hasWork: true     // true: keyboard (busy/projects active) | false: loupe (free)
+	};
+
+	function renderFigures() {
+		// Hosting Figure
+		const hostingBox = document.getElementById("hosting-figure");
+		const hostingText = document.getElementById("hosting-text");
+		hostingBox.innerHTML = "";
+		if (telemetry.hosting) {
+			cabinet(hostingBox);
+			hostingText.textContent = "Hosting is currently active and accepting instances.";
+		} else {
+			patch(hostingBox);
+			hostingText.textContent = "Hosting service is currently offline or paused.";
+		}
+
+		// Lights Figure
+		const lightsBox = document.getElementById("lights-figure");
+		const lightsText = document.getElementById("lights-text");
+		lightsBox.innerHTML = "";
+		if (telemetry.lightsOut) {
+			plug(lightsBox);
+			lightsText.textContent = "Yes, room lights are completely out.";
+		} else {
+			hub(lightsBox);
+			lightsText.textContent = "No, active and illuminated.";
+		}
+
+		// Work Load Figure
+		const workBox = document.getElementById("work-figure");
+		const workText = document.getElementById("work-text");
+		workBox.innerHTML = "";
+		if (telemetry.hasWork) {
+			keyboard(workBox);
+			workText.textContent = "Yes, I might be still able to accept some other work.";
+		} else {
+			loupe(workBox);
+			workText.textContent = "No, And I might be free for some extra work.";
+		}
+	}
+
+	// Render on page load
+	renderFigures();
+
+	// Direct Mail Handler
+	window.handleMailSubmit = function(e) {
+		e.preventDefault();
+		const val = document.getElementById('pitch-input').value.trim();
+		if (!val) return;
+		const subject = encodeURIComponent("Project Suggestion / Submission for Soushiyans");
+		const body = encodeURIComponent(`Hi Soushiyans,\n\nI have this project / suggestion for you:\n\n${val}\n\nCheers!`);
+		window.location.href = `mailto:soushiyanspro@gmail.com?subject=${subject}&body=${body}`;
+	};
+</script>
+
+</body>
+</html>
